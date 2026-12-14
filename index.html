@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6e9f3">
+<title>Два котёнка — наш маленький мир</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐈%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="motes" aria-hidden="true"></div>
+
+<section id="auth" class="authbox">
+  <h1>Наш маленький мир</h1>
+  <p>Войди, чтобы увидеть, как далеко сегодня котики.</p>
+  <form id="loginForm">
+    <input id="email" type="email" required autocomplete="email" placeholder="Email">
+    <input id="password" type="password" required autocomplete="current-password" placeholder="Пароль">
+    <button class="btn" type="submit">Войти</button>
+    <p id="authErr" class="err" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <h1>Два котёнка</h1>
+    <div>
+      <button id="musicBtn" class="ghost" aria-label="Включить музыку">♪</button>
+      <button id="logout" class="ghost">Выйти</button>
+    </div>
+  </header>
+  <div id="net" hidden>Нет связи. Пробуем снова…</div>
+
+  <section id="tab-world" class="tab">
+    <div id="world" class="world" data-stage="0">
+      <div class="sun"></div>
+      <div id="flowers"></div>
+      <div class="ground"></div>
+      <div id="catA" class="cat-wrap" data-role="a"></div>
+      <div id="catB" class="cat-wrap flip" data-role="b"></div>
+      <div id="fx"></div>
+    </div>
+    <p id="stageText" class="stage"></p>
+    <div class="actions">
+      <button id="heartBtn" class="btn">Отправить сердечко</button>
+      <button id="hugBtn" class="btn alt">Обнять</button>
+    </div>
+    <p class="hint" id="hugHint">Нажми на котика, чтобы погладить. Если оба нажмут «Обнять» с разницей до 20 секунд, котики обнимутся.</p>
+    <div id="finalMsg" class="finalmsg" hidden>
+      <h2>Наконец-то мы вместе ❤️</h2>
+      <p>Это больше не просто виртуальный мир. Теперь наша история продолжается в реальности.</p>
+    </div>
+    <button id="replay" class="ghost" hidden>Посмотреть финал ещё раз</button>
+  </section>
+
+  <section id="tab-moments" class="tab" hidden>
+    <h2>Наши моменты</h2>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section id="tab-notes" class="tab" hidden>
+    <h2>Записки</h2>
+    <form id="noteForm" class="noteform">
+      <textarea id="noteText" maxlength="500" rows="3" placeholder="Короткая записка для второго котика" required></textarea>
+      <button class="btn" type="submit">Оставить записку</button>
+    </form>
+    <ul id="notes" class="notes"></ul>
+  </section>
+
+  <section id="tab-gallery" class="tab" hidden>
+    <h2>Галерея</h2>
+    <label class="btn filebtn">Добавить фото<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+    <div id="photos" class="photos"></div>
+  </section>
+
+  <section id="tab-count" class="tab" hidden>
+    <h2>До встречи осталось</h2>
+    <div class="count">
+      <div><b id="cd-d">00</b><span>дней</span></div>
+      <div><b id="cd-h">00</b><span>часов</span></div>
+      <div><b id="cd-m">00</b><span>минут</span></div>
+      <div><b id="cd-s">00</b><span>секунд</span></div>
+    </div>
+    <p class="stage">Встреча: 25 января 2027</p>
+  </section>
+
+  <nav id="nav">
+    <button data-tab="world" class="on">Наш мир</button>
+    <button data-tab="moments">Моменты</button>
+    <button data-tab="notes">Записки</button>
+    <button data-tab="gallery">Галерея</button>
+    <button data-tab="count">До встречи</button>
+  </nav>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
